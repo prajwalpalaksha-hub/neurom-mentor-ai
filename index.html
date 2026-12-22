@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46"><link rel="manifest" href="manifest.webmanifest">
+<title>NeuroMentor AI</title>
+<style>
+:root{--navy:#102b46;--blue:#176b87;--bg:#f3f6f8;--ink:#17212b}*{box-sizing:border-box}
+body{margin:0;font:16px system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px 18px}header h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#d6e6ef}
+main{max-width:850px;margin:auto;padding:16px}.notice{background:#fff6df;border-left:4px solid #d79b22;padding:12px;border-radius:8px;margin-bottom:14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.tile{background:white;border:1px solid #dce4e9;border-radius:12px;padding:14px;text-align:left;min-height:88px;color:var(--ink);font-weight:650}.tile small{display:block;font-weight:400;color:#5a6874;margin-top:5px}
+.panel{background:white;border:1px solid #dce4e9;border-radius:12px;padding:16px;margin-top:14px}.panel h2{margin:0 0 10px;font-size:19px}
+label{display:block;font-size:14px;font-weight:650;margin:12px 0 5px}input,textarea,select{width:100%;padding:11px;border:1px solid #bdcbd4;border-radius:8px;font:inherit;background:white}textarea{min-height:105px}
+button.action{background:var(--blue);color:white;border:0;border-radius:8px;padding:11px 15px;font-weight:650;margin:10px 8px 0 0}
+#output{white-space:pre-wrap;background:#f5f8fa;padding:12px;border-radius:8px;margin-top:12px;min-height:60px}
+.links a{display:inline-block;margin:7px 12px 4px 0;color:#075c82}
+footer{text-align:center;color:#63717d;font-size:12px;padding:20px}
+</style></head><body>
+<header><h1>🧠 NeuroMentor AI</h1><p>Your personal neurosurgery learning and DrNB preparation workspace</p></header>
+<main>
+<div class="notice"><b>Privacy:</b> For learning only. Never enter patient names, IDs, dates of birth, identifiable scans, or confidential records. Verify clinical decisions with your supervising consultant and current protocols.</div>
+<h2>Learning modules</h2>
+<div class="grid" id="modules">
+<button class="tile" data-m="Clinical Neurosurgery Assistant">🩺 Clinical Neurosurgery<small>Localisation, differential, management discussion</small></button>
+<button class="tile" data-m="Neurosurgical Anatomy Tutor">🧠 Anatomy Tutor<small>Applied anatomy and surgical corridors</small></button>
+<button class="tile" data-m="Operative Mentor">🔬 Operative Mentor<small>Approaches, anatomy, risks, complications</small></button>
+<button class="tile" data-m="DrNB Examination Coach">🎓 DrNB Exam Coach<small>Long cases, short cases and viva</small></button>
+<button class="tile" data-m="Neuroimaging Tutor">🖥️ Neuroimaging Tutor<small>Systematic CT and MRI interpretation</small></button>
+<button class="tile" data-m="Research Assistant">📚 Research Assistant<small>Thesis, literature and study design</small></button>
+<button class="tile" data-m="Personal Knowledge Bank">🗂️ Knowledge Bank<small>Build revision notes and key points</small></button>
+<button class="tile" data-m="Progress Tracker">📈 Progress Tracker<small>Record weekly learning targets</small></button>
+</div>
+<section class="panel"><h2 id="chosen">Start a learning session</h2>
+<label for="topic">Topic / question</label><input id="topic" placeholder="e.g. ACom aneurysm clipping">
+<label for="context">Anonymised learning context (optional)</label><textarea id="context" placeholder="No patient identifiers or confidential details"></textarea>
+<label for="depth">Depth</label><select id="depth"><option>DrNB resident – detailed</option><option>Quick revision</option><option>Consultant-level discussion</option><option>Viva examination</option></select>
+<label for="reference">Reference preference</label><select id="reference"><option>Youmans, Greenberg and standard neurosurgery texts</option><option>Guidelines and primary literature</option><option>Concise exam-oriented answer</option></select>
+<button class="action" id="make">Generate prompt</button><button class="action" id="copy">Copy prompt</button>
+<div id="output">Your generated prompt will appear here.</div></section>
+<section class="panel"><h2>Open your AI tools</h2><div class="links">
+<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+<a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
+<a href="https://notebooklm.google.com/" target="_blank" rel="noopener">NotebookLM</a>
+<a href="https://elicit.com/" target="_blank" rel="noopener">Elicit</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed</a></div>
+<p style="font-size:13px;color:#5c6872">This starter app prepares prompts for manual copy/paste. It does not automatically send information to AI services.</p></section>
+<section class="panel"><h2>Weekly progress</h2><p>Tick off your learning activities for this week. Progress is saved in this browser on this device.</p>
+<div id="checks"></div></section>
+<footer>NeuroMentor AI · Personal learning tool · Not a clinical decision-support system</footer>
+</main>
+<script>
+let moduleName="General Neurosurgery";
+document.querySelectorAll(".tile").forEach(b=>b.addEventListener("click",()=>{moduleName=b.dataset.m;document.getElementById("chosen").textContent=moduleName;document.getElementById("topic").focus()}));
+function make(){let t=document.getElementById("topic").value.trim()||"the selected neurosurgery topic";let c=document.getElementById("context").value.trim();let d=document.getElementById("depth").value;let r=document.getElementById("reference").value;
+let p=`Act as a neurosurgery educator for a DrNB neurosurgery resident. Module: ${moduleName}. Topic: ${t}. Depth: ${d}. Reference preference: ${r}.\n\nTeach systematically with clinical reasoning, relevant anatomy, classifications, investigations, management principles, operative considerations where applicable, complications, postoperative care, and DrNB viva questions. Distinguish established evidence from areas of uncertainty. Do not invent references. Encourage verification against current guidelines and local protocols.\n\nAnonymised context: ${c||"Not provided."}\n\nDo not treat this as a substitute for consultant supervision.`;
+document.getElementById("output").textContent=p}
+document.getElementById("make").onclick=make;
+document.getElementById("copy").onclick=async()=>{let s=document.getElementById("output").textContent;if(!s||s.startsWith("Your generated")){make();s=document.getElementById("output").textContent}try{await navigator.clipboard.writeText(s);document.getElementById("copy").textContent="Copied ✓";setTimeout(()=>document.getElementById("copy").textContent="Copy prompt",1600)}catch(e){alert("Please select and copy the prompt manually.")}};
+let tasks=["2 long-case discussions","3 short-case discussions","2 operative anatomy sessions","1 neuroimaging review","1 mock viva","1 written 10-mark answer"];
+let saved={};try{saved=JSON.parse(localStorage.getItem("nm-week")||"{}")}catch(e){}
+document.getElementById("checks").innerHTML=tasks.map((x,i)=>`<label style="font-weight:400"><input type="checkbox" data-i="${i}" style="width:auto;margin-right:8px" ${saved[i]?"checked":""}>${x}</label>`).join("");
+document.querySelectorAll("#checks input").forEach(x=>x.onchange=()=>{saved[x.dataset.i]=x.checked;localStorage.setItem("nm-week",JSON.stringify(saved))});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>

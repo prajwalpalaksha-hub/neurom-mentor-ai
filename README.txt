@@ -1,0 +1,1 @@
+NeuroMentor AI starter. Upload index.html, manifest.webmanifest and sw.js to the root of a GitHub Pages repository. Then visit the HTTPS site in Chrome on Android and use Chrome menu > Install app or Add to Home screen. Personal learning only; do not enter identifiable patient data.
